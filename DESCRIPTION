@@ -13,10 +13,14 @@ Encoding: UTF-8
 LazyData: true
 Imports: 
     ggplot2,
-    distill,
-    xaringan,
+    rmarkdown,
     whisker
 Suggests: 
     roxygen2,
-    knitr
+    knitr,
+    distill,
+    xaringan,
+    testthat (>= 3.0.0),
+    withr
 RoxygenNote: 7.1.1
+Config/testthat/edition: 3
