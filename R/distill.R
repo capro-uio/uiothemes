@@ -1,16 +1,16 @@
-# adapted from https://github.com/rstudio/distill/blob/master/R/create.R
-# So that we can easily create new distill pages with uio themeing.
 create_uio_distill_website <- function(dir,
                                        title,
                                        gh_pages = FALSE){
-  uio_distill_scaffold(dir, title, gh_pages)
+  distill::create_website(dir, title,
+                          gh_pages = gh_pages,
+                          edit = FALSE)
+  uio_distill_retheme(dir, title, gh_pages)
   rmarkdown::render_site(dir)
 }
 
 
-uio_distill_scaffold <- function(dir, title, gh_pages = FALSE){
+uio_distill_retheme <- function(dir, title, gh_pages = FALSE){
   type <- "distill-uio-website"
-  dir.create(dir, recursive = TRUE, showWarnings = FALSE)
 
   theme_dir <- system.file(file.path("rstudio", "templates","project", type, "theme"),
                           package = "uiothemes")
@@ -29,9 +29,6 @@ uio_distill_scaffold <- function(dir, title, gh_pages = FALSE){
   ))
   render_website_template("index.Rmd", data = list(title = title, gh_pages = gh_pages))
   render_website_template("about.Rmd")
-
-  if (gh_pages)
-    file.create(file.path(dir, ".nojekyll"))
 
   invisible(dir)
 }

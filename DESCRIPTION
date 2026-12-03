@@ -13,12 +13,12 @@ Encoding: UTF-8
 LazyData: true
 Imports: 
     ggplot2,
+    distill,
     rmarkdown,
     whisker
 Suggests: 
     roxygen2,
     knitr,
-    distill,
     xaringan,
     testthat (>= 3.0.0),
     withr
