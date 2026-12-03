@@ -1,0 +1,252 @@
+/*-- scss:defaults --*/
+
+$uio-red: #ff0000 !default;
+$uio-red-text: #cc0000 !default;
+$uio-red-deep: #aa0000 !default;
+$uio-red-light: #ff5252 !default;
+$uio-black: #000000 !default;
+$uio-white: #ffffff !default;
+$uio-grey1: #d7d2cb !default;
+$uio-grey5: #b8ab9e !default;
+
+$body-bg: $uio-white !default;
+$body-color: $uio-black !default;
+$link-color: $uio-red-text !default;
+
+$presentation-font-size-root: 34px !default;
+$presentation-heading-font: Georgia, serif !default;
+$presentation-heading-font-weight: 400 !default;
+$presentation-heading-color: $uio-black !default;
+$presentation-h1-font-size: 1.8em !default;
+$presentation-h2-font-size: 1.35em !default;
+$presentation-h3-font-size: 1.05em !default;
+$link-decoration: none !default;
+
+$code-block-bg: #f4f2f0 !default;
+
+$callout-color-note: $uio-black !default;
+$callout-color-tip: $uio-red-text !default;
+$callout-color-warning: $uio-red-deep !default;
+$callout-color-important: $uio-red-deep !default;
+$callout-color-caution: $uio-red-deep !default;
+
+// Height of the black band the UiO profile puts across the top of a slide.
+// In px, not em: the band is fixed to the viewport, not scaled with the slide.
+$uio-band-height: 18px !default;
+
+/*-- scss:mixins --*/
+
+@mixin uio-inverted-slide($text, $link, $rule) {
+  color: $text;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: $text;
+  }
+
+  p,
+  li,
+  span {
+    color: $text;
+  }
+
+  ul li::marker,
+  ol li::marker {
+    color: $rule;
+  }
+
+  a {
+    color: $link;
+    border-bottom-color: rgba($link, 0.5);
+
+    &:hover {
+      border-bottom-color: $link;
+    }
+  }
+
+  code:not(pre code) {
+    background: rgba($text, 0.15);
+    color: $text;
+  }
+
+  blockquote {
+    border-left-color: $rule;
+    background: rgba($text, 0.08);
+    color: $text;
+  }
+
+  .callout {
+    color: $uio-black;
+  }
+
+  .footer {
+    color: rgba($text, 0.7);
+    border-top-color: rgba($text, 0.2);
+  }
+}
+
+/*-- scss:rules --*/
+
+// Content slides carry a black band across the top, the way uio-xaringan.css
+// did it with a border-top on .remark-slide-content. It hangs off .reveal
+// rather than the section so it stays full-bleed: reveal scales and positions
+// sections, so a band drawn on one is neither flush to the edges nor clear of
+// the heading.
+.reveal::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $uio-band-height;
+  background: $uio-black;
+  border-bottom: 3px solid $uio-red;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.reveal:has(section.present#title-slide)::after,
+.reveal:has(section.present.no-band)::after,
+.reveal:has(section.present[data-background-color])::after {
+  display: none;
+}
+
+.reveal .slide h1,
+.reveal .slide h2 {
+  font-family: $presentation-heading-font;
+}
+
+.reveal .slide ul li::marker,
+.reveal .slide ol li::marker {
+  color: $uio-red;
+}
+
+.reveal .slide a {
+  border-bottom: 2px solid rgba($uio-red, 0.35);
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-bottom-color: $uio-red;
+  }
+}
+
+.reveal .slide code:not(pre code) {
+  background: rgba($uio-red, 0.08);
+  color: $uio-red-deep;
+  padding: 0.1em 0.35em;
+}
+
+.reveal .slide blockquote {
+  border-left: 4px solid $uio-red;
+  background: rgba($uio-grey1, 0.4);
+  font-style: normal;
+  padding: 0.5em 1em;
+}
+
+// Title slide: the diagonal white/black split from uio-xaringan.css. The
+// gradient itself is a data-background-gradient set in _extension.yml, so
+// reveal paints it full-bleed on its own background layer; here we only place
+// the text over the black half.
+.reveal .slides > section#title-slide::before {
+  display: none;
+}
+
+#title-slide.quarto-title-block {
+  // reveal sizes sections in px, so padding must come out of that width rather
+  // than add to it -- otherwise right-aligned text runs off the right edge.
+  box-sizing: border-box;
+  width: 100%;
+  text-align: right;
+  padding: 0 2% 0 34%;
+
+  h1.title {
+    color: $uio-white;
+    font-family: $presentation-heading-font;
+    font-size: 1.6em;
+    line-height: 1.15;
+    margin-bottom: 0.3em;
+  }
+
+  .subtitle {
+    color: $uio-grey1;
+    font-size: 0.85em;
+  }
+
+  .quarto-title-authors,
+  .quarto-title-author,
+  .quarto-title-author-name,
+  .author,
+  .date,
+  .institute,
+  .quarto-title-affiliation {
+    color: $uio-grey1;
+    font-size: 0.6em;
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
+// Section dividers. uio-dividers.lua turns `## Part one {.red}` into reveal's
+// data-background-color; these rules invert the text to suit each background.
+.reveal section[data-uio-divider="red"] {
+  @include uio-inverted-slide(
+    $text: $uio-white,
+    $link: $uio-white,
+    $rule: $uio-white
+  );
+}
+
+.reveal section[data-uio-divider="black"],
+.reveal section[data-background-color="#000000"],
+.reveal section[data-background-color="#000"] {
+  @include uio-inverted-slide(
+    $text: $uio-white,
+    $link: $uio-red-light,
+    $rule: $uio-red
+  );
+}
+
+// The UiO wordmark is black and the seal is red, so the mark needs a light
+// background. Inverting it would flatten the seal into a white blob, and UiO's
+// official negative logo is not shipped here, so instead: on the title slide
+// the logo moves onto the white wedge, and on the dark dividers it is hidden.
+// .slide-logo is a sibling of .slides, not a descendant of the section, so the
+// current slide has to be matched with :has() on the container.
+.reveal:has(section.present#title-slide) .slide-logo {
+  left: 12px;
+  right: auto;
+}
+
+.reveal:has(section.present[data-uio-divider]) .slide-logo,
+.reveal:has(section.present[data-background-color]) .slide-logo {
+  display: none;
+}
+
+.reveal .slide .footer,
+.reveal > .footer {
+  font-size: 0.5em;
+  color: $uio-black;
+  border-top: 1px solid rgba($uio-red, 0.2);
+  padding-top: 0.4em;
+
+  p {
+    color: $uio-black;
+  }
+}
+
+// Quarto parks the slide number at top: 8px, which the band would cover.
+.reveal .slide-number {
+  top: $uio-band-height + 12px;
+}
+
+.reveal .slide-number,
+.reveal .slide-number a {
+  color: $uio-black !important;
+}
+
+.reveal:has(section.present[data-uio-divider]) .slide-number,
+.reveal:has(section.present[data-uio-divider]) .slide-number a {
+  color: $uio-white !important;
+}

@@ -1,0 +1,96 @@
+/*-- scss:defaults --*/
+
+$uio-red: #ff0000 !default;
+$uio-red-text: #cc0000 !default;
+$uio-red-deep: #aa0000 !default;
+$uio-grey1: #d7d2cb !default;
+$uio-grey5: #b8ab9e !default;
+
+$headings-font-weight: 400;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+/*-- scss:rules --*/
+
+// UiO's profile marks pages with a solid black band rather than a coloured
+// navbar, so the navbar is black and the accent is carried by the red rule.
+.navbar {
+  background-color: #000;
+  border-bottom: 4px solid $uio-red;
+
+  .navbar-brand,
+  .navbar-nav .nav-link {
+    color: #fff;
+  }
+
+  .navbar-nav .nav-link:hover,
+  .navbar-nav .nav-link.active {
+    color: $uio-red;
+  }
+}
+
+h1,
+h2 {
+  border-bottom: 2px solid $uio-red;
+  padding-bottom: 0.2em;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  border-bottom: none;
+}
+
+a:hover {
+  color: $uio-red-deep;
+}
+
+blockquote,
+blockquote.blockquote {
+  border-left: 4px solid $uio-red;
+  padding-left: 1em;
+  background-color: $uio-grey1;
+
+  p,
+  em,
+  strong,
+  span {
+    color: #000;
+  }
+}
+
+.callout {
+  border-radius: 0;
+}
+
+table {
+  th {
+    border-bottom: 2px solid #000;
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: rgba($uio-grey1, 0.35);
+  }
+}
+
+#title-block-header {
+  border-bottom: 4px solid $uio-red;
+  margin-bottom: 1.5rem;
+}
+
+footer,
+.nav-footer {
+  background-color: #000;
+  color: #fff;
+  border-top: 4px solid $uio-red;
+
+  a {
+    color: $uio-grey1;
+  }
+
+  a:hover {
+    color: $uio-red;
+  }
+}

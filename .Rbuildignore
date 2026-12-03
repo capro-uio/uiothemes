@@ -7,3 +7,12 @@
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^_extensions$
+^_quarto\.yml$
+^_output$
+^\.quartoignore$
+^\.quarto$
+^template\.qmd$
+^slides\.qmd$
+^report\.qmd$
+^tutorial\.qmd$

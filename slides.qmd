@@ -1,0 +1,44 @@
+---
+title: "UiO presentation"
+subtitle: "Branded revealjs slides"
+author: "Your name"
+format: uiothemes-revealjs
+---
+
+## A content slide
+
+Content slides carry the black band across the top. Body text is Arial,
+headings are Georgia, and accents are UiO red.
+
+- Bullets are marked in red
+- Links such as [uio.no](https://www.uio.no) use the darker red that clears
+  WCAG AA on white
+
+## Code and quotes
+
+```r
+library(uiothemes)
+ggplot(mtcars, aes(mpg, disp)) +
+  geom_point() +
+  theme_uio()
+```
+
+> Blockquotes get a red rule and a warm grey panel.
+
+## Part one {.red}
+
+## Part two {.black}
+
+## Dividers
+
+`{.red}` and `{.black}` are rewritten to reveal's own background attribute,
+so the colour is full-bleed. Any other colour works the usual way:
+
+```markdown
+## A custom divider {background-color="#333333"}
+```
+
+## No band {.no-band}
+
+Add `{.no-band}` to drop the black band from a single slide, for instance
+when a figure needs the full height.

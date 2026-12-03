@@ -1,0 +1,113 @@
+/*-- scss:defaults --*/
+
+// Brand sets $primary and friends for contrast on a light background, so the
+// dark theme needs its own palette. uio-red-light clears AA on #1a1a1a, the
+// profile red does not.
+$uio-red: #ff0000 !default;
+$uio-red-light: #ff5252 !default;
+$uio-grey1: #d7d2cb !default;
+$uio-bg: #1a1a1a !default;
+$uio-fg: #f2f0ee !default;
+$uio-surface: #262626 !default;
+
+$body-bg: $uio-bg !default;
+$body-color: $uio-fg !default;
+$link-color: $uio-red-light !default;
+$code-bg: $uio-surface !default;
+$card-bg: $uio-surface !default;
+
+$headings-font-weight: 400;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+/*-- scss:rules --*/
+
+.navbar {
+  background-color: #000;
+  border-bottom: 4px solid $uio-red;
+
+  .navbar-brand,
+  .navbar-nav .nav-link {
+    color: $uio-fg;
+  }
+
+  .navbar-nav .nav-link:hover,
+  .navbar-nav .nav-link.active {
+    color: $uio-red-light;
+  }
+}
+
+h1,
+h2 {
+  border-bottom: 2px solid $uio-red-light;
+  padding-bottom: 0.2em;
+  color: $uio-fg;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  border-bottom: none;
+  color: $uio-fg;
+}
+
+a:hover {
+  color: $uio-red;
+}
+
+// brand.yml sets inline code to the deep red, which is for light backgrounds.
+code:not(pre code) {
+  color: $uio-red-light;
+  background-color: $uio-surface;
+}
+
+blockquote,
+blockquote.blockquote {
+  border-left: 4px solid $uio-red-light;
+  padding-left: 1em;
+  background-color: $uio-surface;
+  color: $uio-fg;
+
+  p,
+  em,
+  strong,
+  span {
+    color: $uio-fg;
+  }
+}
+
+.callout {
+  border-radius: 0;
+}
+
+table {
+  th {
+    border-bottom: 2px solid $uio-red-light;
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+}
+
+#title-block-header {
+  border-bottom: 4px solid $uio-red-light;
+  margin-bottom: 1.5rem;
+}
+
+footer,
+.nav-footer {
+  background-color: #000;
+  color: $uio-fg;
+  border-top: 4px solid $uio-red;
+
+  a {
+    color: $uio-grey1;
+  }
+
+  a:hover {
+    color: $uio-red-light;
+  }
+}

@@ -1,0 +1,15 @@
+---
+title: "Your title"
+subtitle: "Your subtitle"
+author: "Your name"
+format: uiothemes-html
+---
+
+## A heading
+
+Replace this with your own content. The same document renders as a
+presentation or a PDF by swapping the format:
+
+- `format: uiothemes-html` — article or website page
+- `format: uiothemes-revealjs` — presentation
+- `format: uiothemes-typst` — PDF

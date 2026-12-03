@@ -30,6 +30,7 @@ Currently the package contains:
 - Article template for the [distill](https://rstudio.github.io/distill/basics.html)-package   
 - Themes for the [ggplot2](https://ggplot2.tidyverse.org/)-package  
 - Colour and fill scales for the [ggplot2](https://ggplot2.tidyverse.org/)-package  
+- [Quarto](https://quarto.org) formats for articles, presentations and PDFs  
 
 ## Installation
 You can install uiothemes from github
@@ -67,6 +68,66 @@ knitr::include_graphics("man/figures/README-project.png")
 knitr::include_graphics(list.files("man/figures/", "preview", full.names = TRUE))
 ```
 </div>
+
+### Quarto formats
+
+The Quarto formats are a Quarto extension, so they are installed with the
+Quarto CLI rather than with R:
+
+```bash
+quarto add capro-uio/uiothemes
+```
+
+Three formats are contributed, all driven by the same `brand.yml`:
+
+| Format | Replaces |
+|--------|----------|
+| `uiothemes-revealjs` | the xaringan presentation template |
+| `uiothemes-html` | the distill article and website templates |
+| `uiothemes-typst` | nothing — branded PDF is new |
+
+```yaml
+---
+title: "Your title"
+format: uiothemes-revealjs
+---
+```
+
+Presentations keep the two section-divider shorthands from the xaringan CSS:
+
+```markdown
+## Part one {.red}
+## Part two {.black}
+```
+
+`{.no-band}` drops the black band from a single slide.
+
+Interactive tutorials compose this extension with
+[quarto-live](https://github.com/r-wasm/quarto-live) rather than using a
+fourth format:
+
+```bash
+quarto add r-wasm/quarto-live
+```
+
+```yaml
+---
+format: uiothemes-html
+engine: knitr
+filters:
+  - live
+---
+```
+
+`template.qmd`, `slides.qmd`, `report.qmd` and `tutorial.qmd` in the
+repository root are working starters for each.
+
+#### A note on UiO red
+
+UiO red `#ff0000` has a contrast ratio of 4.00:1 on white, which clears WCAG
+AA for large text only. `brand.yml` therefore keeps `#ff0000` for headings,
+rules and bands, and uses `#cc0000` (5.89:1) for links and anything at body
+size. Dark mode uses `#ff5252`.
 
 ### ggplot2 branding
 

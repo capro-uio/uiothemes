@@ -1,0 +1,79 @@
+meta:
+  name: University of Oslo
+  link:
+    home: https://www.uio.no
+
+logo:
+  images:
+    horizontal:
+      path: logos/uio-horizontal.png
+      alt: "University of Oslo logo"
+    vertical:
+      path: logos/uio-vertical.png
+      alt: "University of Oslo stacked logo"
+    seal:
+      path: logos/uio-seal.png
+      alt: "University of Oslo seal"
+  small:
+    light: seal
+    dark: seal
+  medium:
+    light: horizontal
+    dark: horizontal
+  large:
+    light: vertical
+    dark: vertical
+
+color:
+  palette:
+    # uio-red is the profile colour. At 4.00:1 on white it clears AA only for
+    # large text, so uio-red-text carries anything set at body size.
+    uio-red: "#ff0000"
+    uio-red-text: "#cc0000"
+    uio-red-deep: "#aa0000"
+    uio-red-light: "#ff5252"
+    black: "#000000"
+    white: "#ffffff"
+    grey1: "#d7d2cb"
+    grey5: "#b8ab9e"
+    grey-text: "#666666"
+    surface: "#ffffff"
+    surface-alt: "#f4f2f0"
+  foreground: black
+  background: surface
+  primary: uio-red-text
+  secondary: black
+  tertiary: grey5
+  light: grey1
+  dark: black
+  link: uio-red-text
+
+typography:
+  fonts:
+    - family: Arial
+      source: system
+    - family: Georgia
+      source: system
+  base:
+    family: Arial
+    size: 1em
+    weight: 400
+    line-height: 1.6
+  headings:
+    family: Georgia
+    weight: 400
+    line-height: 1.3
+    color: black
+  monospace:
+    family: Menlo
+    size: 0.9em
+  monospace-inline:
+    color: uio-red-deep
+    background-color: surface-alt
+  monospace-block:
+    background-color: surface-alt
+    line-height: 1.5
+  link:
+    weight: 400
+    decoration: underline
+    color: uio-red-text

@@ -1,0 +1,51 @@
+# Renders the starter documents with the contributed formats. The extension is
+# .Rbuildignore'd and is not part of the installed R package, so R CMD check
+# never exercises it -- this workflow is what guards it.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+name: quarto-extension
+
+permissions: read-all
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render the starter documents
+        run: quarto render
+
+      - name: Check the revealjs dividers were rewritten
+        run: |
+          set -euo pipefail
+          html=_output/slides.html
+          grep -q 'data-background-color="#aa0000"' "$html"
+          grep -q 'data-uio-divider="red"' "$html"
+          grep -q 'data-background-color="#000000"' "$html"
+          grep -q 'data-uio-divider="black"' "$html"
+          # the shorthand must not survive as a bare class, or the colour
+          # would paint the section box instead of going full-bleed
+          ! grep -q 'class="slide level2 red"' "$html"
+
+      - name: Check the UiO palette reached the compiled CSS
+        run: |
+          set -euo pipefail
+          grep -rq '#cc0000' _output/slides_files
+          grep -rq 'Georgia' _output/slides_files
+
+      - name: Check the Typst report produced a PDF
+        run: test -s _output/report.pdf
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendered-output
+          path: _output
