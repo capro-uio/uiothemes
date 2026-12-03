@@ -89,7 +89,6 @@ typography:
     color: red-seal
     background-color: red-tone
   monospace-block:
-    background-color: blue-tone
     line-height: 1.5
   link:
     weight: 400

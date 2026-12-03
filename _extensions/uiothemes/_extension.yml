@@ -19,6 +19,9 @@ contributes:
           - html-theme-dark.scss
       toc: true
       code-copy: true
+      highlight-style:
+        light: uio-highlight.theme
+        dark: uio-highlight-dark.theme
     revealjs:
       logo: logos/uio-logo.svg
       theme:
@@ -26,6 +29,7 @@ contributes:
         - brand
         - revealjs-theme.scss
       slide-number: c/t
+      highlight-style: uio-highlight.theme
       width: 1280
       height: 720
       title-slide-attributes:

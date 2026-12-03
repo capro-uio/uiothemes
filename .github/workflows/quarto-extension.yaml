@@ -21,6 +21,16 @@ jobs:
 
       - uses: quarto-dev/quarto-actions/setup@v2
 
+      # template.qmd executes R chunks, which is what exercises the code and
+      # output styling
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: any::knitr
+
       - name: Render the starter documents
         run: quarto render
 
@@ -41,6 +51,21 @@ jobs:
           set -euo pipefail
           grep -rq '#dd0000' _output/slides_files
           grep -rq 'Arial' _output/slides_files
+
+      - name: Check code chunks and their output are styled apart
+        run: |
+          set -euo pipefail
+          html=_output/template.html
+          # the chunk ran, so there is output to style
+          grep -q 'cell-output-stdout' "$html"
+          # messages and warnings land in stderr and get the orange treatment
+          grep -q 'cell-output-stderr' "$html"
+          # diagnostics carry the profile orange. Checked against the
+          # compiled CSS rather than the hex alone: #E6ECFF and friends also
+          # appear as brand custom properties, and minification rewrites
+          # #dd0000 to #d00, so matching bare colours is unreliable
+          grep -rq 'cell-output-stderr{border-left-color:#fea11b' _output/template_files
+          grep -rq 'div.sourceCode{background-color:rgba(178,179,183,.18)' _output/template_files
 
       - name: Check the Typst report produced a PDF
         run: test -s _output/report.pdf

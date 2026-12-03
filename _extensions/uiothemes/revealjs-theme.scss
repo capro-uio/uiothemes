@@ -7,6 +7,8 @@ $uio-red-light: #fb6666 !default;
 $uio-black: #000000 !default;
 $uio-white: #ffffff !default;
 $uio-grey: #b2b3b7 !default;
+$uio-blue: #3e31d6 !default;
+$uio-orange: #fea11b !default;
 $uio-blue-tone: #e6ecff !default;
 
 $body-bg: $uio-white !default;
@@ -24,7 +26,7 @@ $presentation-h2-font-size: 1.35em !default;
 $presentation-h3-font-size: 1.05em !default;
 $link-decoration: none !default;
 
-$code-block-bg: #e6ecff !default;
+$code-block-bg: #eeeeef !default;
 
 $callout-color-note: $uio-black !default;
 $callout-color-tip: $uio-red !default;
@@ -257,4 +259,39 @@ $uio-band-height: 18px !default;
 .reveal:has(section.present[data-uio-divider]) .slide-number,
 .reveal:has(section.present[data-uio-divider]) .slide-number a {
   color: $uio-white !important;
+}
+
+// Code blocks on slides get the same red rule as in the HTML format, so a
+// chunk reads the same way across the two.
+.reveal div.sourceCode {
+  background-color: $code-block-bg;
+  border-left: 4px solid $uio-red;
+  border-radius: 0;
+}
+
+// the inner pre carries reveal's own background and border; clearing them
+// stops the rule being drawn twice
+.reveal pre.sourceCode {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.reveal .cell-output {
+  border-left: 4px solid $uio-grey;
+  background-color: rgba($uio-grey, 0.12);
+
+  pre {
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0.2em 0.6em;
+  }
+}
+
+.reveal .cell-output-stderr {
+  border-left-color: $uio-orange;
+  background-color: rgba($uio-orange, 0.14);
 }

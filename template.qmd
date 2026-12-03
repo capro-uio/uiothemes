@@ -3,6 +3,7 @@ title: "Your title"
 subtitle: "Your subtitle"
 author: "Your name"
 format: uiothemes-html
+engine: knitr
 ---
 
 ## A heading
@@ -13,3 +14,21 @@ presentation or a PDF by swapping the format:
 - `format: uiothemes-html` — article or website page
 - `format: uiothemes-revealjs` — presentation
 - `format: uiothemes-typst` — PDF
+
+
+## Code and output
+
+A chunk and what it produced read as one block: the source carries a red
+rule, its output a grey one.
+
+```{r}
+summary(cars$speed)
+```
+
+Messages and warnings are marked in the profile orange, so diagnostics are
+not mistaken for results.
+
+```{r}
+#| warning: true
+sqrt(-1)
+```
