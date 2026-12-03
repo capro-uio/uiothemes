@@ -2,8 +2,9 @@
 on:
   push:
     branches: [main, master]
+  # no branch filter: restricting the base branch means a stacked PR, whose
+  # base is another feature branch, gets no CI at all
   pull_request:
-    branches: [main, master]
 
 name: R-CMD-check
 
