@@ -30,6 +30,7 @@ Currently the package contains:
 - Article template for the [distill](https://rstudio.github.io/distill/basics.html)-package   
 - Themes for the [ggplot2](https://ggplot2.tidyverse.org/)-package  
 - Colour and fill scales for the [ggplot2](https://ggplot2.tidyverse.org/)-package  
+- [Quarto](https://quarto.org) formats for articles, presentations and PDFs  
 
 ## Installation
 You can install uiothemes from github
@@ -67,6 +68,81 @@ knitr::include_graphics("man/figures/README-project.png")
 knitr::include_graphics(list.files("man/figures/", "preview", full.names = TRUE))
 ```
 </div>
+
+### Quarto formats
+
+The Quarto formats are a Quarto extension, so they are installed with the
+Quarto CLI rather than with R:
+
+```bash
+quarto add capro-uio/uiothemes
+```
+
+Three formats are contributed, all driven by the same `brand.yml`:
+
+| Format | Replaces |
+|--------|----------|
+| `uiothemes-revealjs` | the xaringan presentation template |
+| `uiothemes-html` | the distill article and website templates |
+| `uiothemes-typst` | nothing — branded PDF is new |
+
+```yaml
+---
+title: "Your title"
+format: uiothemes-revealjs
+---
+```
+
+Presentations keep the two section-divider shorthands from the xaringan CSS:
+
+```markdown
+## Part one {.red}
+## Part two {.black}
+```
+
+`{.no-band}` drops the black band from a single slide.
+
+Interactive tutorials compose this extension with
+[quarto-live](https://github.com/r-wasm/quarto-live) rather than using a
+fourth format:
+
+```bash
+quarto add r-wasm/quarto-live
+```
+
+```yaml
+---
+format: uiothemes-html
+engine: knitr
+filters:
+  - live
+---
+```
+
+`template.qmd`, `slides.qmd`, `report.qmd` and `tutorial.qmd` in the
+repository root are working starters for each.
+
+#### Colours and fonts
+
+Both come from [UiO's design
+manual](https://www.uio.no/english/about/designmanual/profile-elements/)
+rather than from this package's older CSS, which had drifted: it used
+`#ff0000` as the red, where the manual specifies `#DD0000`.
+
+`brand.yml` carries the full published palette — the six profile colours and
+the ten supporting ones — so no shade used anywhere is invented. The manual's
+[accessibility
+page](https://www.uio.no/english/about/designmanual/profile-elements/colour-palette/accessibility/)
+states that `#DD0000` on white clears AA at any size but AAA only above 18pt,
+which matches the measured 5.15:1; the seal red `#B60000` is 7.03:1 and
+carries anything needing AAA. Dark mode uses the palette's Light red
+`#FB6666` (5.96:1).
+
+The profile typefaces, Swiss 721 and Suisse BP Serif, are licensed and cannot
+be redistributed, so the formats use the free usage fonts the manual
+nominates instead: Arial for headings, Helvetica for web body text and Times
+New Roman for body text in PDFs. Georgia, which the older CSS used for
+headings, is not a UiO typeface.
 
 ### ggplot2 branding
 

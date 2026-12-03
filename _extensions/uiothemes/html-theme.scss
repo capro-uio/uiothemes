@@ -1,0 +1,161 @@
+/*-- scss:defaults --*/
+
+$uio-red: #dd0000 !default;
+$uio-black: #000000 !default;
+$uio-red-seal: #b60000 !default;
+$uio-red-tone: #fee0e0 !default;
+$uio-grey: #b2b3b7 !default;
+$uio-blue: #3e31d6 !default;
+$uio-orange: #fea11b !default;
+$uio-blue-tone: #e6ecff !default;
+
+$headings-font-weight: 700;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+/*-- scss:rules --*/
+
+// UiO's profile marks pages with a solid black band rather than a coloured
+// navbar, so the navbar is black and the accent is carried by the red rule.
+.navbar {
+  background-color: #000;
+  border-bottom: 4px solid $uio-red;
+
+  .navbar-brand,
+  .navbar-nav .nav-link {
+    color: #fff;
+  }
+
+  .navbar-nav .nav-link:hover,
+  .navbar-nav .nav-link.active {
+    color: $uio-red;
+  }
+}
+
+h1,
+h2 {
+  border-bottom: 2px solid $uio-red;
+  padding-bottom: 0.2em;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  border-bottom: none;
+}
+
+a:hover {
+  color: $uio-red-seal;
+}
+
+blockquote,
+blockquote.blockquote {
+  border-left: 4px solid $uio-red;
+  padding-left: 1em;
+  background-color: rgba($uio-grey, 0.25);
+
+  p,
+  em,
+  strong,
+  span {
+    color: #000;
+  }
+}
+
+.callout {
+  border-radius: 0;
+}
+
+table {
+  th {
+    border-bottom: 2px solid #000;
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: rgba($uio-grey, 0.35);
+  }
+}
+
+#title-block-header {
+  border-bottom: 4px solid $uio-red;
+  margin-bottom: 1.5rem;
+}
+
+footer,
+.nav-footer {
+  background-color: #000;
+  color: #fff;
+  border-top: 4px solid $uio-red;
+
+  a {
+    color: $uio-grey;
+  }
+
+  a:hover {
+    color: $uio-red;
+  }
+}
+
+// Code chunks and their output read as one unit: the source carries a red
+// rule, what it produced carries a grey one, and they meet with no gap.
+// Quarto puts messages and warnings alike in .cell-output-stderr, so that is
+// marked with the profile orange to separate diagnostics from results.
+div.sourceCode {
+  background-color: rgba($uio-grey, 0.18);
+  border-left: 3px solid $uio-red;
+  border-radius: 0;
+  margin-bottom: 0;
+  padding: 0.3em 0.2em;
+}
+
+.cell > .cell-output,
+.cell > .cell-output-display {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+.cell-output {
+  border-left: 3px solid $uio-grey;
+  background-color: rgba($uio-grey, 0.08);
+
+  pre {
+    background-color: transparent;
+    border: none;
+    margin: 0;
+    padding: 0.5em 0.8em;
+  }
+
+  pre code {
+    background-color: transparent;
+    color: $uio-black;
+  }
+}
+
+.cell-output-stderr {
+  border-left-color: $uio-orange;
+  background-color: rgba($uio-orange, 0.12);
+}
+
+.cell-output-display {
+  border-left: 3px solid rgba($uio-grey, 0.5);
+  padding: 0.8em 0 0.4em 0.8em;
+
+  figure {
+    margin-bottom: 0;
+  }
+}
+
+// Folded source: the summary is the affordance, so it gets the red rule too
+.cell details.code-fold > summary {
+  background-color: rgba($uio-grey, 0.18);
+  border-left: 3px solid $uio-red;
+  padding: 0.3em 0.8em;
+  cursor: pointer;
+  color: $uio-red-seal;
+}
+
+.cell details.code-fold[open] > summary {
+  margin-bottom: 0;
+}

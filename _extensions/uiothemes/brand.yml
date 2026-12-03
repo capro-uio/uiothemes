@@ -1,0 +1,96 @@
+# Colours and fonts are taken from UiO's design manual:
+# https://www.uio.no/english/about/designmanual/profile-elements/
+meta:
+  name: University of Oslo
+  link:
+    home: https://www.uio.no
+
+logo:
+  images:
+    full:
+      path: logos/uio-logo.svg
+      alt: "University of Oslo logo"
+    full-neg:
+      path: logos/uio-logo-neg.svg
+      alt: "University of Oslo logo for dark backgrounds"
+  small:
+    light: full
+    dark: full-neg
+  medium:
+    light: full
+    dark: full-neg
+  large:
+    light: full
+    dark: full-neg
+
+color:
+  palette:
+    # Profile colours
+    red: "#DD0000"
+    red-seal: "#B60000"
+    black: "#000000"
+    blue: "#3E31D6"
+    green: "#2EC483"
+    orange: "#FEA11B"
+    # Supporting colours
+    grey: "#B2B3B7"
+    light-blue: "#86A4F7"
+    blue-tone: "#E6ECFF"
+    light-green: "#6CE1AB"
+    green-tone: "#CEFFDF"
+    light-red: "#FB6666"
+    red-tone: "#FEE0E0"
+    light-orange: "#FDCB87"
+    orange-tone: "#FFE8D4"
+    yellow: "#FFFEA7"
+    white: "#FFFFFF"
+  foreground: black
+  background: white
+  # red is 5.15:1 on white -- AA at any size, AAA only above 18pt, which is
+  # what the manual's accessibility page states. red-seal is 7.03:1 and so
+  # clears AAA; it carries anything that needs to.
+  primary: red
+  secondary: blue
+  tertiary: green
+  success: green
+  info: blue
+  warning: orange
+  danger: red
+  light: grey
+  dark: black
+  link: red
+
+typography:
+  # The profile fonts (Swiss 721, Suisse BP Serif) are licensed and not
+  # redistributable, so the manual's freely available usage fonts are used:
+  # Arial for headings, Helvetica/Arial for web body text, Times New Roman
+  # where a serif is called for.
+  fonts:
+    - family: Arial
+      source: system
+    - family: Helvetica
+      source: system
+    - family: Times New Roman
+      source: system
+  base:
+    family: Helvetica
+    size: 1em
+    weight: 400
+    line-height: 1.6
+  headings:
+    family: Arial
+    weight: 700
+    line-height: 1.25
+    color: black
+  monospace:
+    family: Menlo
+    size: 0.9em
+  monospace-inline:
+    color: red-seal
+    background-color: red-tone
+  monospace-block:
+    line-height: 1.5
+  link:
+    weight: 400
+    decoration: underline
+    color: red

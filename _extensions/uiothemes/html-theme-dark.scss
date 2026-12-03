@@ -1,0 +1,181 @@
+/*-- scss:defaults --*/
+
+// Brand sets $primary and friends for contrast on a light background, so the
+// dark theme needs its own palette. uio-red-light clears AA on #1a1a1a, the
+// profile red does not.
+$uio-red: #dd0000 !default;
+$uio-red-light: #fb6666 !default;
+$uio-grey: #b2b3b7 !default;
+$uio-blue: #3e31d6 !default;
+$uio-orange: #fea11b !default;
+$uio-bg: #1a1a1a !default;
+$uio-fg: #f2f0ee !default;
+$uio-surface: #262626 !default;
+
+$body-bg: $uio-bg !default;
+$body-color: $uio-fg !default;
+$link-color: $uio-red-light !default;
+$code-bg: $uio-surface !default;
+$card-bg: $uio-surface !default;
+
+$headings-font-weight: 700;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+
+/*-- scss:rules --*/
+
+.navbar {
+  background-color: #000;
+  border-bottom: 4px solid $uio-red;
+
+  .navbar-brand,
+  .navbar-nav .nav-link {
+    color: $uio-fg;
+  }
+
+  .navbar-nav .nav-link:hover,
+  .navbar-nav .nav-link.active {
+    color: $uio-red-light;
+  }
+}
+
+h1,
+h2 {
+  border-bottom: 2px solid $uio-red-light;
+  padding-bottom: 0.2em;
+  color: $uio-fg;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  border-bottom: none;
+  color: $uio-fg;
+}
+
+a:hover {
+  color: $uio-red;
+}
+
+// brand.yml sets inline code to the deep red, which is for light backgrounds.
+code:not(pre code) {
+  color: $uio-red-light;
+  background-color: $uio-surface;
+}
+
+blockquote,
+blockquote.blockquote {
+  border-left: 4px solid $uio-red-light;
+  padding-left: 1em;
+  background-color: $uio-surface;
+  color: $uio-fg;
+
+  p,
+  em,
+  strong,
+  span {
+    color: $uio-fg;
+  }
+}
+
+.callout {
+  border-radius: 0;
+}
+
+table {
+  th {
+    border-bottom: 2px solid $uio-red-light;
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+}
+
+#title-block-header {
+  border-bottom: 4px solid $uio-red-light;
+  margin-bottom: 1.5rem;
+}
+
+footer,
+.nav-footer {
+  background-color: #000;
+  color: $uio-fg;
+  border-top: 4px solid $uio-red;
+
+  a {
+    color: $uio-grey;
+  }
+
+  a:hover {
+    color: $uio-red-light;
+  }
+}
+
+// Same source/output pairing as the light theme, on dark surfaces.
+div.sourceCode {
+  background-color: $uio-surface;
+  border-left: 3px solid $uio-red-light;
+  border-radius: 0;
+  margin-bottom: 0;
+  padding: 0.3em 0.2em;
+}
+
+.cell > .cell-output,
+.cell > .cell-output-display {
+  margin-top: 0;
+  margin-bottom: 1.2rem;
+}
+
+.cell-output {
+  border-left: 3px solid $uio-grey;
+  background-color: rgba(255, 255, 255, 0.04);
+
+  pre {
+    background-color: transparent;
+    border: none;
+    margin: 0;
+    padding: 0.5em 0.8em;
+  }
+
+  pre code {
+    background-color: transparent;
+    color: $uio-fg;
+  }
+}
+
+.cell-output-stderr {
+  border-left-color: $uio-orange;
+  background-color: rgba($uio-orange, 0.14);
+}
+
+.cell-output-display {
+  border-left: 3px solid rgba($uio-grey, 0.5);
+  padding: 0.8em 0 0.4em 0.8em;
+
+  figure {
+    margin-bottom: 0;
+  }
+}
+
+.cell details.code-fold > summary {
+  background-color: $uio-surface;
+  border-left: 3px solid $uio-red-light;
+  padding: 0.3em 0.8em;
+  cursor: pointer;
+  color: $uio-red-light;
+}
+
+.cell details.code-fold[open] > summary {
+  margin-bottom: 0;
+}
+
+// Figures from R are drawn on white, so on a dark page they are matted rather
+// than left looking like a rendering fault.
+.cell-output-display img,
+.cell-output-display .figure img {
+  background-color: #ffffff;
+  padding: 0.6em;
+}

@@ -1,0 +1,9 @@
+project:
+  type: default
+  output-dir: _output
+  # tutorial.qmd is left out: it needs `quarto add r-wasm/quarto-live` first,
+  # so rendering it by default would break a fresh clone.
+  render:
+    - template.qmd
+    - slides.qmd
+    - report.qmd

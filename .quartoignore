@@ -1,0 +1,13 @@
+README.md
+LICENSE.md
+DESCRIPTION
+NAMESPACE
+R/
+man/
+tests/
+inst/
+_output/
+_pkgdown.yml
+.Rbuildignore
+.quarto/
+.DS_Store

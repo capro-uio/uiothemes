@@ -1,0 +1,27 @@
+---
+title: "UiO tutorial"
+subtitle: "Interactive R in the browser"
+author: "Your name"
+format: uiothemes-html
+engine: knitr
+filters:
+  - live
+---
+
+Interactive cells need the quarto-live extension as well as this one:
+
+```bash
+quarto add r-wasm/quarto-live
+```
+
+It contributes the `live` filter, which composes with `uiothemes-html` — so
+the tutorial keeps the UiO theming rather than using quarto-live's own
+`live-html` format.
+
+## Try it
+
+```{webr}
+#| caption: Edit and run
+x <- c(1, 2, 3)
+mean(x)
+```

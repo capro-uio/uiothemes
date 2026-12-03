@@ -1,0 +1,33 @@
+---
+title: "UiO report"
+subtitle: "Branded PDF via Typst"
+author: "Your name"
+date: today
+abstract: |
+  The abstract sits under the red rule on the cover page.
+format: uiothemes-typst
+---
+
+# First heading
+
+The cover carries the black band and the UiO logo. Subsequent pages get a
+running header with the logo and the document title. Headings are Arial and
+body text is Times New Roman, the free usage fonts the design manual
+nominates in place of the licensed Swiss 721 and Suisse BP Serif.
+
+> Blockquotes get a red rule and a neutral grey panel.
+
+| Column A | Column B |
+|----------|----------|
+| 1        | 2        |
+| 3        | 4        |
+
+## Second level
+
+Set `title-page: false` to drop the cover and start straight into the body:
+
+```yaml
+format:
+  uiothemes-typst:
+    title-page: false
+```
