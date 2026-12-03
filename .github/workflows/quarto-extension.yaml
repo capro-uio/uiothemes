@@ -27,7 +27,7 @@ jobs:
         run: |
           set -euo pipefail
           html=_output/slides.html
-          grep -q 'data-background-color="#aa0000"' "$html"
+          grep -q 'data-background-color="#DD0000"' "$html"
           grep -q 'data-uio-divider="red"' "$html"
           grep -q 'data-background-color="#000000"' "$html"
           grep -q 'data-uio-divider="black"' "$html"
@@ -38,8 +38,8 @@ jobs:
       - name: Check the UiO palette reached the compiled CSS
         run: |
           set -euo pipefail
-          grep -rq '#cc0000' _output/slides_files
-          grep -rq 'Georgia' _output/slides_files
+          grep -rq '#dd0000' _output/slides_files
+          grep -rq 'Arial' _output/slides_files
 
       - name: Check the Typst report produced a PDF
         run: test -s _output/report.pdf

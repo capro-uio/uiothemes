@@ -11,9 +11,11 @@ format: uiothemes-typst
 # First heading
 
 The cover carries the black band and the UiO logo. Subsequent pages get a
-running header with the horizontal logo and the document title.
+running header with the logo and the document title. Headings are Arial and
+body text is Times New Roman, the free usage fonts the design manual
+nominates in place of the licensed Swiss 721 and Suisse BP Serif.
 
-> Blockquotes get a red rule and a warm grey panel.
+> Blockquotes get a red rule and a neutral grey panel.
 
 | Column A | Column B |
 |----------|----------|

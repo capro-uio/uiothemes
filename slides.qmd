@@ -7,12 +7,13 @@ format: uiothemes-revealjs
 
 ## A content slide
 
-Content slides carry the black band across the top. Body text is Arial,
-headings are Georgia, and accents are UiO red.
+Content slides carry the black band across the top. Headings and body text
+are Arial, the free usage font the design manual nominates, and accents are
+UiO red.
 
 - Bullets are marked in red
-- Links such as [uio.no](https://www.uio.no) use the darker red that clears
-  WCAG AA on white
+- Links such as [uio.no](https://www.uio.no) use UiO red `#DD0000`, which is
+  5.15:1 on white -- AA at any size
 
 ## Code and quotes
 
@@ -23,7 +24,7 @@ ggplot(mtcars, aes(mpg, disp)) +
   theme_uio()
 ```
 
-> Blockquotes get a red rule and a warm grey panel.
+> Blockquotes get a red rule and a neutral grey panel.
 
 ## Part one {.red}
 

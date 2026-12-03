@@ -122,12 +122,27 @@ filters:
 `template.qmd`, `slides.qmd`, `report.qmd` and `tutorial.qmd` in the
 repository root are working starters for each.
 
-#### A note on UiO red
+#### Colours and fonts
 
-UiO red `#ff0000` has a contrast ratio of 4.00:1 on white, which clears WCAG
-AA for large text only. `brand.yml` therefore keeps `#ff0000` for headings,
-rules and bands, and uses `#cc0000` (5.89:1) for links and anything at body
-size. Dark mode uses `#ff5252`.
+Both come from [UiO's design
+manual](https://www.uio.no/english/about/designmanual/profile-elements/)
+rather than from this package's older CSS, which had drifted: it used
+`#ff0000` as the red, where the manual specifies `#DD0000`.
+
+`brand.yml` carries the full published palette — the six profile colours and
+the ten supporting ones — so no shade used anywhere is invented. The manual's
+[accessibility
+page](https://www.uio.no/english/about/designmanual/profile-elements/colour-palette/accessibility/)
+states that `#DD0000` on white clears AA at any size but AAA only above 18pt,
+which matches the measured 5.15:1; the seal red `#B60000` is 7.03:1 and
+carries anything needing AAA. Dark mode uses the palette's Light red
+`#FB6666` (5.96:1).
+
+The profile typefaces, Swiss 721 and Suisse BP Serif, are licensed and cannot
+be redistributed, so the formats use the free usage fonts the manual
+nominates instead: Arial for headings, Helvetica for web body text and Times
+New Roman for body text in PDFs. Georgia, which the older CSS used for
+headings, is not a UiO typeface.
 
 ### ggplot2 branding
 

@@ -20,7 +20,7 @@ contributes:
       toc: true
       code-copy: true
     revealjs:
-      logo: logos/uio-horizontal.png
+      logo: logos/uio-logo.svg
       theme:
         - default
         - brand

@@ -1,8 +1,8 @@
-// Georgia and Arial are the UiO profile fonts but are not present on every
-// machine, so each is given a fallback chain ending in a metric-compatible
-// open font.
-#let uio-serif = ("Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif")
+// The manual's profile fonts (Swiss 721, Suisse BP Serif) are licensed, so it
+// nominates Arial for headings and Times New Roman for body text in documents.
+// Neither is on every machine, so each gets a metric-compatible fallback.
 #let uio-sans = ("Arial", "Helvetica", "Liberation Sans", "DejaVu Sans")
+#let uio-serif = ("Times New Roman", "Liberation Serif", "DejaVu Serif")
 
 #let luminance(c) = {
   let r = c.components().at(0) / 100%
@@ -34,18 +34,18 @@
   abstract: none,
   logo-vertical-path: none,
   logo-horizontal-path: none,
-  primary: rgb("#cc0000"),
-  accent: rgb("#ff0000"),
+  primary: rgb("#dd0000"),
+  accent: rgb("#dd0000"),
   dark: rgb("#000000"),
-  light: rgb("#d7d2cb"),
+  light: rgb("#b2b3b7"),
   surface: rgb("#ffffff"),
   title-page: true,
   doc,
 ) = {
-  set text(font: uio-sans, size: 10.5pt, fill: dark)
+  set text(font: uio-serif, size: 11pt, fill: dark)
   set par(justify: false, leading: 0.72em)
 
-  show heading: set text(font: uio-serif, weight: 400)
+  show heading: set text(font: uio-sans, weight: 700)
   show heading.where(level: 1): it => {
     block(below: 0.6em)[
       #text(size: 17pt, fill: dark, it.body)
@@ -57,12 +57,12 @@
   show heading.where(level: 3): set text(size: 11.5pt, fill: primary)
 
   show link: set text(fill: primary)
-  show raw.where(block: false): set text(fill: rgb("#aa0000"), font: "Menlo")
+  show raw.where(block: false): set text(fill: rgb("#b60000"), font: "Menlo")
 
   show quote: it => block(
     width: 100%,
     inset: (left: 1.1em, rest: 0.8em),
-    fill: light.lighten(45%),
+    fill: light.lighten(78%),
     stroke: (left: 4pt + accent),
     it.body,
   )
@@ -71,7 +71,7 @@
     stroke: 0.5pt + light,
     inset: 7pt,
     fill: (_, y) => {
-      if y == 0 { dark } else if calc.odd(y) { light.lighten(70%) }
+      if y == 0 { dark } else if calc.odd(y) { light.lighten(82%) }
     },
   )
   show table.cell.where(y: 0): set text(
@@ -89,9 +89,11 @@
           column-gutter: 12pt,
           align: (left + horizon, right + horizon),
           if logo-horizontal-path != none {
-            image(logo-horizontal-path, height: 14pt)
+            // the official SVG carries the brand's clear space inside its
+            // canvas, so the box is ~3x the height of the artwork
+            image(logo-horizontal-path, height: 34pt)
           },
-          text(size: 8pt, fill: luma(110), if title != none { title }),
+          text(size: 8pt, fill: luma(90), if title != none { title }),
         )
         v(3pt)
         line(length: 100%, stroke: 0.5pt + light)
@@ -105,7 +107,7 @@
           right,
           text(
             size: 8pt,
-            fill: luma(110),
+            fill: luma(90),
             counter(page).display("1 / 1", both: true),
           ),
         )
@@ -128,11 +130,11 @@
       v(1.4cm)
     }
     if title != none {
-      text(font: uio-serif, size: 26pt, weight: 400, fill: dark, title)
+      text(font: uio-sans, size: 26pt, weight: 700, fill: dark, title)
       v(0.2cm)
     }
     if subtitle != none {
-      text(font: uio-serif, size: 14pt, fill: primary, subtitle)
+      text(font: uio-sans, size: 14pt, weight: 400, fill: primary, subtitle)
       v(0.4cm)
     }
     line(length: 35%, stroke: 2pt + accent)
@@ -145,14 +147,14 @@
       v(0.2cm)
     }
     if date != none {
-      text(size: 9pt, fill: luma(110), date)
+      text(size: 9pt, fill: luma(90), date)
     }
     if abstract != none {
       v(1.2cm)
       block(
         width: 100%,
         inset: (left: 1.1em, rest: 0.9em),
-        fill: light.lighten(50%),
+        fill: light.lighten(78%),
         stroke: (left: 4pt + accent),
         abstract,
       )

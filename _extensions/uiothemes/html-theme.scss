@@ -1,12 +1,12 @@
 /*-- scss:defaults --*/
 
-$uio-red: #ff0000 !default;
-$uio-red-text: #cc0000 !default;
-$uio-red-deep: #aa0000 !default;
-$uio-grey1: #d7d2cb !default;
-$uio-grey5: #b8ab9e !default;
+$uio-red: #dd0000 !default;
+$uio-red-seal: #b60000 !default;
+$uio-red-tone: #fee0e0 !default;
+$uio-grey: #b2b3b7 !default;
+$uio-blue-tone: #e6ecff !default;
 
-$headings-font-weight: 400;
+$headings-font-weight: 700;
 $border-radius: 0;
 $border-radius-sm: 0;
 $border-radius-lg: 0;
@@ -44,14 +44,14 @@ h6 {
 }
 
 a:hover {
-  color: $uio-red-deep;
+  color: $uio-red-seal;
 }
 
 blockquote,
 blockquote.blockquote {
   border-left: 4px solid $uio-red;
   padding-left: 1em;
-  background-color: $uio-grey1;
+  background-color: rgba($uio-grey, 0.25);
 
   p,
   em,
@@ -71,7 +71,7 @@ table {
   }
 
   tbody tr:nth-child(odd) {
-    background-color: rgba($uio-grey1, 0.35);
+    background-color: rgba($uio-grey, 0.35);
   }
 }
 
@@ -87,7 +87,7 @@ footer,
   border-top: 4px solid $uio-red;
 
   a {
-    color: $uio-grey1;
+    color: $uio-grey;
   }
 
   a:hover {

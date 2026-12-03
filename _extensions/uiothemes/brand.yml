@@ -1,3 +1,5 @@
+# Colours and fonts are taken from UiO's design manual:
+# https://www.uio.no/english/about/designmanual/profile-elements/
 meta:
   name: University of Oslo
   link:
@@ -5,75 +7,91 @@ meta:
 
 logo:
   images:
-    horizontal:
-      path: logos/uio-horizontal.png
+    full:
+      path: logos/uio-logo.svg
       alt: "University of Oslo logo"
-    vertical:
-      path: logos/uio-vertical.png
-      alt: "University of Oslo stacked logo"
-    seal:
-      path: logos/uio-seal.png
-      alt: "University of Oslo seal"
+    full-neg:
+      path: logos/uio-logo-neg.svg
+      alt: "University of Oslo logo for dark backgrounds"
   small:
-    light: seal
-    dark: seal
+    light: full
+    dark: full-neg
   medium:
-    light: horizontal
-    dark: horizontal
+    light: full
+    dark: full-neg
   large:
-    light: vertical
-    dark: vertical
+    light: full
+    dark: full-neg
 
 color:
   palette:
-    # uio-red is the profile colour. At 4.00:1 on white it clears AA only for
-    # large text, so uio-red-text carries anything set at body size.
-    uio-red: "#ff0000"
-    uio-red-text: "#cc0000"
-    uio-red-deep: "#aa0000"
-    uio-red-light: "#ff5252"
+    # Profile colours
+    red: "#DD0000"
+    red-seal: "#B60000"
     black: "#000000"
-    white: "#ffffff"
-    grey1: "#d7d2cb"
-    grey5: "#b8ab9e"
-    grey-text: "#666666"
-    surface: "#ffffff"
-    surface-alt: "#f4f2f0"
+    blue: "#3E31D6"
+    green: "#2EC483"
+    orange: "#FEA11B"
+    # Supporting colours
+    grey: "#B2B3B7"
+    light-blue: "#86A4F7"
+    blue-tone: "#E6ECFF"
+    light-green: "#6CE1AB"
+    green-tone: "#CEFFDF"
+    light-red: "#FB6666"
+    red-tone: "#FEE0E0"
+    light-orange: "#FDCB87"
+    orange-tone: "#FFE8D4"
+    yellow: "#FFFEA7"
+    white: "#FFFFFF"
   foreground: black
-  background: surface
-  primary: uio-red-text
-  secondary: black
-  tertiary: grey5
-  light: grey1
+  background: white
+  # red is 5.15:1 on white -- AA at any size, AAA only above 18pt, which is
+  # what the manual's accessibility page states. red-seal is 7.03:1 and so
+  # clears AAA; it carries anything that needs to.
+  primary: red
+  secondary: blue
+  tertiary: green
+  success: green
+  info: blue
+  warning: orange
+  danger: red
+  light: grey
   dark: black
-  link: uio-red-text
+  link: red
 
 typography:
+  # The profile fonts (Swiss 721, Suisse BP Serif) are licensed and not
+  # redistributable, so the manual's freely available usage fonts are used:
+  # Arial for headings, Helvetica/Arial for web body text, Times New Roman
+  # where a serif is called for.
   fonts:
     - family: Arial
       source: system
-    - family: Georgia
+    - family: Helvetica
+      source: system
+    - family: Times New Roman
       source: system
   base:
-    family: Arial
+    family: Helvetica
     size: 1em
     weight: 400
     line-height: 1.6
   headings:
-    family: Georgia
-    weight: 400
-    line-height: 1.3
+    family: Arial
+    weight: 700
+    line-height: 1.25
     color: black
   monospace:
     family: Menlo
     size: 0.9em
   monospace-inline:
-    color: uio-red-deep
-    background-color: surface-alt
+    color: red-seal
+    background-color: red-tone
   monospace-block:
-    background-color: surface-alt
+    background-color: blue-tone
     line-height: 1.5
   link:
     weight: 400
     decoration: underline
-    color: uio-red-text
+    color: red

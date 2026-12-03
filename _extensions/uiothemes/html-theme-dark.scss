@@ -3,9 +3,9 @@
 // Brand sets $primary and friends for contrast on a light background, so the
 // dark theme needs its own palette. uio-red-light clears AA on #1a1a1a, the
 // profile red does not.
-$uio-red: #ff0000 !default;
-$uio-red-light: #ff5252 !default;
-$uio-grey1: #d7d2cb !default;
+$uio-red: #dd0000 !default;
+$uio-red-light: #fb6666 !default;
+$uio-grey: #b2b3b7 !default;
 $uio-bg: #1a1a1a !default;
 $uio-fg: #f2f0ee !default;
 $uio-surface: #262626 !default;
@@ -16,7 +16,7 @@ $link-color: $uio-red-light !default;
 $code-bg: $uio-surface !default;
 $card-bg: $uio-surface !default;
 
-$headings-font-weight: 400;
+$headings-font-weight: 700;
 $border-radius: 0;
 $border-radius-sm: 0;
 $border-radius-lg: 0;
@@ -104,7 +104,7 @@ footer,
   border-top: 4px solid $uio-red;
 
   a {
-    color: $uio-grey1;
+    color: $uio-grey;
   }
 
   a:hover {

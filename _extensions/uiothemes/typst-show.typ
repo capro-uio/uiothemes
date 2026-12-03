@@ -14,12 +14,12 @@ $endif$
 $if(abstract)$
   abstract: [$abstract$],
 $endif$
-  logo-vertical-path: brand-logo-images.at("vertical", default: none).at("path", default: none),
-  logo-horizontal-path: brand-logo-images.at("horizontal", default: none).at("path", default: none),
-  primary: brand-color.at("primary", default: rgb("#cc0000")),
-  accent: brand-color.at("uio-red", default: rgb("#ff0000")),
+  logo-vertical-path: brand-logo-images.at("full", default: none).at("path", default: none),
+  logo-horizontal-path: brand-logo-images.at("full", default: none).at("path", default: none),
+  primary: brand-color.at("primary", default: rgb("#dd0000")),
+  accent: brand-color.at("red", default: rgb("#dd0000")),
   dark: brand-color.at("foreground", default: rgb("#000000")),
-  light: brand-color.at("light", default: rgb("#d7d2cb")),
+  light: brand-color.at("light", default: rgb("#b2b3b7")),
   surface: brand-color.at("background", default: rgb("#ffffff")),
 $if(title-page)$
   title-page: $title-page$,

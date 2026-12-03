@@ -3,8 +3,10 @@
 -- so the class is rewritten onto reveal's own background attribute, which is
 -- painted full-bleed on a separate layer.
 
+-- Both are profile colours the manual approves for white text: white on red
+-- is 5.15:1 and on black 21:1, so AA holds at any size.
 local DIVIDERS = {
-  red = "#aa0000",
+  red = "#DD0000",
   black = "#000000",
 }
 

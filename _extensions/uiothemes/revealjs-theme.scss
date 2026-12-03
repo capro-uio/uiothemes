@@ -1,34 +1,36 @@
 /*-- scss:defaults --*/
 
-$uio-red: #ff0000 !default;
-$uio-red-text: #cc0000 !default;
-$uio-red-deep: #aa0000 !default;
-$uio-red-light: #ff5252 !default;
+$uio-red: #dd0000 !default;
+$uio-red-seal: #b60000 !default;
+$uio-red-tone: #fee0e0 !default;
+$uio-red-light: #fb6666 !default;
 $uio-black: #000000 !default;
 $uio-white: #ffffff !default;
-$uio-grey1: #d7d2cb !default;
-$uio-grey5: #b8ab9e !default;
+$uio-grey: #b2b3b7 !default;
+$uio-blue-tone: #e6ecff !default;
 
 $body-bg: $uio-white !default;
 $body-color: $uio-black !default;
-$link-color: $uio-red-text !default;
+$link-color: $uio-red !default;
 
 $presentation-font-size-root: 34px !default;
-$presentation-heading-font: Georgia, serif !default;
-$presentation-heading-font-weight: 400 !default;
+// The manual names Swiss 721 as the profile font, but it is licensed; Arial
+// is the free usage font it nominates for headings.
+$presentation-heading-font: Arial, Helvetica, sans-serif !default;
+$presentation-heading-font-weight: 700 !default;
 $presentation-heading-color: $uio-black !default;
 $presentation-h1-font-size: 1.8em !default;
 $presentation-h2-font-size: 1.35em !default;
 $presentation-h3-font-size: 1.05em !default;
 $link-decoration: none !default;
 
-$code-block-bg: #f4f2f0 !default;
+$code-block-bg: #e6ecff !default;
 
 $callout-color-note: $uio-black !default;
-$callout-color-tip: $uio-red-text !default;
-$callout-color-warning: $uio-red-deep !default;
-$callout-color-important: $uio-red-deep !default;
-$callout-color-caution: $uio-red-deep !default;
+$callout-color-tip: $uio-red !default;
+$callout-color-warning: $uio-red-seal !default;
+$callout-color-important: $uio-red-seal !default;
+$callout-color-caution: $uio-red-seal !default;
 
 // Height of the black band the UiO profile puts across the top of a slide.
 // In px, not em: the band is fixed to the viewport, not scaled with the slide.
@@ -134,13 +136,13 @@ $uio-band-height: 18px !default;
 
 .reveal .slide code:not(pre code) {
   background: rgba($uio-red, 0.08);
-  color: $uio-red-deep;
+  color: $uio-red-seal;
   padding: 0.1em 0.35em;
 }
 
 .reveal .slide blockquote {
   border-left: 4px solid $uio-red;
-  background: rgba($uio-grey1, 0.4);
+  background: rgba($uio-grey, 0.25);
   font-style: normal;
   padding: 0.5em 1em;
 }
@@ -170,7 +172,7 @@ $uio-band-height: 18px !default;
   }
 
   .subtitle {
-    color: $uio-grey1;
+    color: $uio-grey;
     font-size: 0.85em;
   }
 
@@ -181,7 +183,7 @@ $uio-band-height: 18px !default;
   .date,
   .institute,
   .quarto-title-affiliation {
-    color: $uio-grey1;
+    color: $uio-grey;
     font-size: 0.6em;
     justify-content: flex-end;
     text-align: right;
@@ -208,20 +210,25 @@ $uio-band-height: 18px !default;
   );
 }
 
-// The UiO wordmark is black and the seal is red, so the mark needs a light
-// background. Inverting it would flatten the seal into a white blob, and UiO's
-// official negative logo is not shipped here, so instead: on the title slide
-// the logo moves onto the white wedge, and on the dark dividers it is hidden.
+// The official logo is monochrome black, so inverting it reproduces the
+// manual's negative version exactly -- verified against the published
+// negative SVG. Swapping the file with content: url() instead would break:
+// the compiled theme CSS lands under libs/revealjs/dist/theme/, from which a
+// path into the extension's own logos/ does not resolve.
 // .slide-logo is a sibling of .slides, not a descendant of the section, so the
 // current slide has to be matched with :has() on the container.
-.reveal:has(section.present#title-slide) .slide-logo {
-  left: 12px;
-  right: auto;
+// The official SVG carries the brand's clear space inside its canvas: the
+// artwork is only ~61% wide and ~32% tall of the viewBox. Quarto's default
+// 35px cap therefore renders the mark at ~11px, so the box is sized up and the
+// clear space does its job of keeping the logo off the edge.
+.reveal .slide-logo {
+  max-height: 104px !important;
 }
 
+.reveal:has(section.present#title-slide) .slide-logo,
 .reveal:has(section.present[data-uio-divider]) .slide-logo,
 .reveal:has(section.present[data-background-color]) .slide-logo {
-  display: none;
+  filter: invert(1);
 }
 
 .reveal .slide .footer,
@@ -237,8 +244,9 @@ $uio-band-height: 18px !default;
 }
 
 // Quarto parks the slide number at top: 8px, which the band would cover.
+// Its own rule wins on specificity, hence !important.
 .reveal .slide-number {
-  top: $uio-band-height + 12px;
+  top: $uio-band-height + 12px !important;
 }
 
 .reveal .slide-number,
