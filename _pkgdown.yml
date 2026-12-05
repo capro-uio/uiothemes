@@ -1,2 +1,6 @@
+template:
+  package: capro.pkgdown
+  bootstrap: 5
+
 repo:
   branch: main
