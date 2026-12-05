@@ -8,7 +8,8 @@
 #'    \item{theme_uio} - base theme for UiO
 #'    \item{theme_uio_dark} - dark/inverted version of base theme
 #'    \item{theme_uio_void} - base theme without axis information or grid
-#'    \item{theme_uio_darl_void} - dark/inverted theme without axis information or grid
+#'    \item{theme_uio_dark_void} - dark/inverted theme without axis
+#'      information or grid
 #' }
 #'
 #' @param base_size text size
@@ -35,25 +36,29 @@
 #'    geom_point(size = 5) +
 #'    theme_uio_dark_void()
 #'}
-theme_uio <- function (base_size = 10) {
-  theme_grey(base_size = base_size,
-             base_family = uio_font()) %+replace%
+theme_uio <- function(base_size = 10) {
+  theme_grey(base_size = base_size, base_family = uio_font()) %+replace%
     theme(
       line = uio_line(uio_cols("grey1")),
       text = uio_text(uio_cols("black")),
       title = element_text(family = uio_font("title")),
 
-      panel.background  = uio_rect(),
+      panel.background = uio_rect(),
       panel.grid = uio_line("grey95"),
-      panel.grid.minor = uio_line("grey95",
-                                   linetype = "longdash"),
+      panel.grid.minor = uio_line("grey95", linetype = "longdash"),
       plot.background = uio_rect(),
-      plot.subtitle = uio_text(uio_cols("black"),
-                               fonttype = "title",
-                               face = "italic", vjust = 1, hjust = 0),
-      plot.title = element_text(family = uio_font("title"),
-                                size = 15,
-                                hjust = 0),
+      plot.subtitle = uio_text(
+        uio_cols("black"),
+        fonttype = "title",
+        face = "italic",
+        vjust = 1,
+        hjust = 0
+      ),
+      plot.title = element_text(
+        family = uio_font("title"),
+        size = 15,
+        hjust = 0
+      ),
 
       axis.line = uio_line("grey60"),
 
@@ -65,18 +70,21 @@ theme_uio <- function (base_size = 10) {
 #' @export
 #' @importFrom ggplot2 theme '%+replace%'
 #' @rdname themes_uio
-theme_uio_dark <- function (base_size = 10) {
+theme_uio_dark <- function(base_size = 10) {
   theme_uio() %+replace%
     theme(
       line = uio_line(uio_cols("grey1")),
       text = uio_text(uio_cols("white")),
-      panel.background  = uio_rect(uio_cols("black")),
+      panel.background = uio_rect(uio_cols("black")),
       panel.grid = uio_line(uio_cols("grey5")),
-      panel.grid.minor = uio_line(uio_cols("grey5"),
-                                  linetype = "longdash"),
+      panel.grid.minor = uio_line(uio_cols("grey5"), linetype = "longdash"),
       plot.background = uio_rect(uio_cols("black")),
-      plot.subtitle = uio_text(uio_cols("grey1"),
-                               face = "italic", vjust = 1, hjust = 0),
+      plot.subtitle = uio_text(
+        uio_cols("grey1"),
+        face = "italic",
+        vjust = 1,
+        hjust = 0
+      ),
       axis.line = uio_line(uio_cols("white")),
       axis.text = uio_text(uio_cols("grey1")),
       legend.background = uio_rect(),
@@ -90,17 +98,17 @@ theme_uio_dark <- function (base_size = 10) {
 #' @importFrom ggplot2 theme element_blank '%+replace%'
 #' @rdname themes_uio
 
-theme_uio_void <- function (base_size = 10) {
+theme_uio_void <- function(base_size = 10) {
   theme_uio() %+replace%
     theme(
-      panel.background  =  element_blank(),
+      panel.background = element_blank(),
       panel.grid = element_blank(),
       panel.grid.minor = element_blank(),
       plot.background = element_blank(),
       axis.line = element_blank(),
       axis.text = element_blank(),
-      axis.title =  element_blank(),
-      axis.ticks =  element_blank()
+      axis.title = element_blank(),
+      axis.ticks = element_blank()
     )
 }
 
@@ -108,7 +116,7 @@ theme_uio_void <- function (base_size = 10) {
 #' @export
 #' @importFrom ggplot2 theme element_blank '%+replace%'
 #' @rdname themes_uio
-theme_uio_dark_void <- function (base_size = 10) {
+theme_uio_dark_void <- function(base_size = 10) {
   theme_uio_dark() %+replace%
     theme(
       panel.grid = element_blank(),
@@ -122,37 +130,42 @@ theme_uio_dark_void <- function (base_size = 10) {
 
 # elements ----
 #' @importFrom ggplot2 element_text margin
-uio_text <- function(colour = uio_cols("black"),
-                      size = 10,
-                      lineheight = 0.9,
-                      hjust = 0.5,
-                      vjust = 0.5,
-                      angle = 0,
-                      face = "plain",
-                      fonttype = "body"){
-
-  element_text(family = uio_font(fonttype),
-               face = face,
-               colour =  colour,
-               hjust = hjust,
-               vjust = vjust,
-               angle = angle,
-               size = size,
-               lineheight = lineheight,
-               margin = margin(),
-               debug = FALSE)
+uio_text <- function(
+  colour = uio_cols("black"),
+  size = 10,
+  lineheight = 0.9,
+  hjust = 0.5,
+  vjust = 0.5,
+  angle = 0,
+  face = "plain",
+  fonttype = "body"
+) {
+  element_text(
+    family = uio_font(fonttype),
+    face = face,
+    colour = colour,
+    hjust = hjust,
+    vjust = vjust,
+    angle = angle,
+    size = size,
+    lineheight = lineheight,
+    margin = margin(),
+    debug = FALSE
+  )
 }
 
 #' @importFrom ggplot2 element_line
-uio_line <- function(colour, linetype = "solid"){
-  element_line(colour = colour,
-               size = .6,
-               linetype =  linetype,
-               lineend = "round")
+uio_line <- function(colour, linetype = "solid") {
+  element_line(
+    colour = colour,
+    size = .6,
+    linetype = linetype,
+    lineend = "round"
+  )
 }
 
 #' @importFrom ggplot2 element_rect
-uio_rect <- function(fill = "transparent", colour = NA){
+uio_rect <- function(fill = "transparent", colour = NA) {
   element_rect(fill = fill, colour = colour)
 }
 
@@ -166,15 +179,8 @@ uio_rect <- function(fill = "transparent", colour = NA){
 #' @param type body or title font type
 #'
 #' @export
-uio_font <- function(type = c("body", "title") ){
+uio_font <- function(type = c("body", "title")) {
+  type <- match.arg(type, c("body", "title"))
 
-    type <- match.arg(type,
-                      c("body", "title"))
-
-    switch(type,
-           "body" = "Arial",
-           "title" = "Georgia")
+  switch(type, "body" = "Arial", "title" = "Georgia")
 }
-
-
-
