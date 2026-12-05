@@ -27,7 +27,7 @@ UiO branding instructions.
    \item{theme_uio} - base theme for UiO
    \item{theme_uio_dark} - dark/inverted version of base theme
    \item{theme_uio_void} - base theme without axis information or grid
-   \item{theme_uio_darl_void} - dark/inverted theme without axis information or grid
+   \item{theme_uio_dark_void} - dark/inverted theme without axis information or grid
 }
 }
 \examples{
